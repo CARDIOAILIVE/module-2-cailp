@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Clinical Applications - Cardio AI Leadership Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2C5F7D;
+            --secondary-blue: #1B5A8A;
+            --light-blue: #52B5E5;
+            --accent-red: #FF6B6B;
+            --success-green: #2C5F2D;
+            --background: #FFFFFF;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+            --border: #DEE2E6;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--page-bg);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .module-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .week-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 5px solid var(--light-blue);
+        }
+
+        .week-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .week-number {
+            font-size: 1rem;
+            color: var(--light-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .week-title {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .week-description {
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .topics-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .topics-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .topics-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--light-blue);
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 95, 125, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--light-blue);
+        }
+
+        .objectives-section {
+            background: white;
+            padding: 60px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .objective-card {
+            padding: 25px;
+            background: var(--page-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--success-green);
+        }
+
+        .objective-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .objective-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .resources-section {
+            margin: 60px 0;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .week-grid, .objectives-grid, .resource-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="module-badge">MODULE 2</div>
+            <h1>🏥 Clinical Applications of AI</h1>
+            <p>in Cardiovascular Medicine</p>
+            <p style="font-size: 1rem; margin-top: 20px;">Weeks 5-8 | March 31 - April 28, 2026</p>
+        </div>
+    </div>
+
+    <section class="container">
+        <h2 class="section-title">Module Overview</h2>
+        <p class="section-description">
+            Explore cutting-edge AI applications transforming cardiovascular clinical practice. From advanced imaging analysis to real-time arrhythmia detection, learn how artificial intelligence is revolutionizing patient diagnosis, treatment, and outcomes across all major cardiology subspecialties.
+        </p>
+
+        <div class="objectives-section">
+            <h3 class="section-title" style="text-align: left; margin-bottom: 30px;">Learning Objectives</h3>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="objective-icon">🔍</div>
+                    <p class="objective-text">Master AI-powered cardiac imaging interpretation and automated analysis techniques</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-icon">⚡</div>
+                    <p class="objective-text">Understand AI applications in electrophysiology and arrhythmia detection systems</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-icon">❤️</div>
+                    <p class="objective-text">Implement AI-driven heart failure risk stratification and management protocols</p>
+                </div>
+                <div class="objective-card">
+                    <div class="objective-icon">🎯</div>
+                    <p class="objective-text">Apply AI tools in interventional cardiology for procedure planning and guidance</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Weekly Breakdown</h2>
+        <p class="section-description">Four weeks of intensive clinical AI applications</p>
+
+        <div class="week-grid">
+            <div class="week-card">
+                <div class="week-number">WEEK 5</div>
+                <h3 class="week-title">AI in Cardiac Imaging</h3>
+                <p class="week-description">
+                    Deep dive into AI applications across all cardiac imaging modalities including echocardiography, cardiac MRI, CT, and nuclear imaging.
+                </p>
+                <ul class="topics-list">
+                    <li>Automated echocardiography analysis</li>
+                    <li>AI-enhanced cardiac MRI interpretation</li>
+                    <li>CT coronary angiography automation</li>
+                    <li>Nuclear imaging quantification</li>
+                    <li>Multi-modality integration</li>
+                </ul>
+                <a href="https://week-5-nine.vercel.app/" target="_blank" class="btn">📖 View Week 5</a>
+            </div>
+
+            <div class="week-card">
+                <div class="week-number">WEEK 6</div>
+                <h3 class="week-title">AI in Electrophysiology</h3>
+                <p class="week-description">
+                    Explore AI-powered arrhythmia detection, ECG analysis, and wearable cardiac monitoring technologies.
+                </p>
+                <ul class="topics-list">
+                    <li>AI-powered ECG interpretation</li>
+                    <li>Atrial fibrillation detection algorithms</li>
+                    <li>Wearable device integration</li>
+                    <li>Sudden cardiac death prediction</li>
+                    <li>Ablation procedure optimization</li>
+                </ul>
+                <a href="https://week-6-blush.vercel.app/" target="_blank" class="btn">📖 View Week 6</a>
+            </div>
+
+            <div class="week-card">
+                <div class="week-number">WEEK 7</div>
+                <h3 class="week-title">AI in Heart Failure</h3>
+                <p class="week-description">
+                    Learn AI applications in heart failure diagnosis, risk stratification, and personalized treatment optimization.
+                </p>
+                <ul class="topics-list">
+                    <li>AI-based HF risk prediction models</li>
+                    <li>Remote monitoring with AI</li>
+                    <li>Medication optimization algorithms</li>
+                    <li>Hospitalization prediction</li>
+                    <li>Personalized treatment pathways</li>
+                </ul>
+                <a href="https://week-7-zeta.vercel.app/" target="_blank" class="btn">📖 View Week 7</a>
+            </div>
+
+            <div class="week-card">
+                <div class="week-number">WEEK 8</div>
+                <h3 class="week-title">AI in Interventional Cardiology</h3>
+                <p class="week-description">
+                    Discover AI tools for PCI planning, intravascular imaging, procedural guidance, and outcome prediction.
+                </p>
+                <ul class="topics-list">
+                    <li>FFR-CT and functional assessment</li>
+                    <li>Intravascular imaging AI analysis</li>
+                <li>Procedural planning optimization</li>
+                    <li>Complication prediction models</li>
+                    <li>Post-procedure risk assessment</li>
+                </ul>
+                <a href="https://week-8-amber.vercel.app/" target="_blank" class="btn">📖 View Week 8</a>
+            </div>
+        </div>
+
+        <div class="resources-section">
+            <h2 class="section-title">Module Resources</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📊</div>
+                    <h4 class="resource-title">Presentations</h4>
+                    <p>Expert lectures and slides</p>
+                    <a href="https://cardioai-expert-lectures.vercel.app/" target="_blank" class="btn btn-secondary">Access</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">📝</div>
+                    <h4 class="resource-title">Workbooks</h4>
+                    <p>Interactive exercises</p>
+                    <a href="https://model-2-clinical-application-workbo.vercel.app/" target="_blank" class="btn btn-secondary">Download</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">📋</div>
+                    <h4 class="resource-title">Case Studies</h4>
+                    <p>Real-world clinical scenarios</p>
+                    <a href="https://cardioai-clinical-case-studies.vercel.app/" target="_blank" class="btn btn-secondary">Explore</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎓</div>
+                    <h4 class="resource-title">Facilitator Guides</h4>
+                    <p>Teaching materials</p>
+                    <a href="https://facilitator-guide-five.vercel.app/" target="_blank" class="btn btn-secondary">View</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">✅</div>
+                    <h4 class="resource-title">Assessments</h4>
+                    <p>Knowledge checks</p>
+                    <a href="https://cardioai-module-2-assessment.vercel.app/" target="_blank" class="btn btn-secondary">Take Quiz</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>📚 Module 2: Clinical Applications</h3>
+        <p>Cardio AI Global Leadership Program</p>
+        <p style="margin-top: 15px; font-size: 1.1rem;"><strong>Program Director: Sampson Kontomah</strong></p>
+        <div style="margin-top: 30px;">
+            <a href="../index.html" class="btn">← Back to Program</a>
+            <a href="https://week-5-nine.vercel.app/" target="_blank" class="btn btn-secondary">Start Week 5 →</a>
+        </div>
+        <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p>📧 Email: <a href="mailto:support@cardioailive.com" style="color: white;">support@cardioailive.com</a></p>
+            <p style="margin-top: 10px;">📱 Phone: +1 (614) 967-8728</p>
+            <p style="margin-top: 10px;">🌐 Website: www.cardioailive.com</p>
+        </div>
+        <p style="margin-top: 40px; opacity: 0.7; font-size: 0.9rem;">© 2024 Cardio AI. All rights reserved.</p>
+    </footer>
+</body>
+</html>
